@@ -1,0 +1,66 @@
+import React, { useState, useEffect } from "react";
+
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [clickCount, setClickCount] = useState(0);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    console.log("Component Loaded");
+  }, []);
+
+  const appStyle = {
+    backgroundColor: isDarkTheme ? "#222" : "#f4f4f4",
+    color: isDarkTheme ? "#fff" : "#000",
+    minHeight: "100vh",
+    padding: "20px",
+    textAlign: "center",
+    transition: "0.3s ease"
+  };
+
+  return (
+    <div style={appStyle}>
+      <h1>Student Interaction Panel</h1>
+
+      <section>
+        <h2>{isLoggedIn ? "User Logged In" : "User Logged Out"}</h2>
+        <button onClick={() => setIsLoggedIn(!isLoggedIn)}>
+          {isLoggedIn ? "Logout" : "Login"}
+        </button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>Total Clicks: {clickCount}</h2>
+        <button onClick={() => setClickCount(clickCount + 1)}>
+          Click Me
+        </button>
+      </section>
+
+      <hr />
+
+      <section>
+        <button onClick={() => setIsDarkTheme(!isDarkTheme)}>
+          Switch to {isDarkTheme ? "Light" : "Dark"} Theme
+        </button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>Feedback</h2>
+        <input
+          type="text"
+          placeholder="Enter your feedback..."
+          value={feedback}
+          onChange={(e) => setFeedback(e.target.value)}
+        />
+        <p>Live Feedback: {feedback}</p>
+      </section>
+    </div>
+  );
+}
+
+export default App;
